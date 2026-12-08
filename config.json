@@ -1,0 +1,45 @@
+{
+  "budget_usd": 11500,
+  "min_year": 2021,
+  "searches": [
+    "kia niro",
+    "hyundai ioniq",
+    "hyundai elantra hybrid",
+    "toyota corolla hybrid",
+    "toyota prius"
+  ],
+  "max_items_per_search": 100,
+  "sources": {
+    "copart_direct": { "enabled": true },
+    "copart_apify": {
+      "enabled": false,
+      "actor": "automation-lab/copart-auction-data-scraper",
+      "input": { "keywords": ["{query}"], "maxItems": "{max_items}" }
+    },
+    "iaai_apify": {
+      "enabled": false,
+      "actor": "crawloop/iaai-scraper",
+      "input": { "searchQuery": "{query}", "yearFrom": "{min_year}", "maxItems": "{max_items}" }
+    }
+  },
+  "costs": {
+    "us_inland_and_ocean_usd": 1700,
+    "repair_reserve_usd": 1000,
+    "customs_fees_usd": 150,
+    "gel_per_usd": 2.7,
+    "default_engine_cc": 1600,
+    "excise_gel_per_cc_0_6_years": 1.5,
+    "excise_gel_per_cc_over_6_years": 4.5,
+    "hybrid_excise_discount": 0.6,
+    "auction_fee_table_usd": [
+      [2000, 550], [4000, 700], [6000, 800],
+      [8000, 900], [10000, 1000], [999999, 1200]
+    ]
+  },
+  "require_run_and_drive": true,
+  "exclude_damage_words": [
+    "flood", "water", "burn", "fire", "frame", "undercarriage",
+    "mechanical", "biohazard", "rollover", "all over", "stripped",
+    "parts only", "destruction", "non-repairable", "junk"
+  ]
+}
