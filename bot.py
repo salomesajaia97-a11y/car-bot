@@ -42,7 +42,7 @@ def engine_cc(text):
     if n and 0.6 < n < 8:
         return int(n * 1000)
     return None
-      def normalize(raw, source):
+def normalize(raw, source):
     title = first(raw, "title", "ld", "name", "vehicleTitle", default="")
     make = first(raw, "make", "mkn", default="")
     model = first(raw, "model", "lm", "lmg", "modelGroup", default="")
