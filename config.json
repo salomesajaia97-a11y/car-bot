@@ -1,13 +1,8 @@
 {
   "budget_usd": 11500,
   "min_year": 2021,
-  "searches": [
-    "kia niro",
-    "hyundai ioniq",
-    "hyundai elantra hybrid",
-    "toyota corolla hybrid",
-    "toyota prius"
-  ],
+  "max_year": 2023,
+  "searches": ["kia niro"],
   "max_items_per_search": 100,
   "sources": {
     "copart_direct": { "enabled": true },
